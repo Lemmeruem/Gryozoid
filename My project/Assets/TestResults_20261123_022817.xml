@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0,0093119">
+  <test-suite type="TestSuite" id="1026" name="My project" fullname="My project" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.009312" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1014" name="Assembly-CSharp-Editor.dll" fullname="C:/Users/Shmilmeruem/Desktop/Gryozoid-proto/My project/Library/ScriptAssemblies/Assembly-CSharp-Editor.dll" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.005512" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15796" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="HallSelectorTests" fullname="HallSelectorTests" classname="HallSelectorTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.004929" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1012" name="DisabledHallFace_IsIgnored" fullname="HallSelectorTests.DisabledHallFace_IsIgnored" methodname="DisabledHallFace_IsIgnored" classname="HallSelectorTests" runstate="Runnable" seed="942753058" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000196" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="EmptyEnabledHalls_FallsBackToDefaults" fullname="HallSelectorTests.EmptyEnabledHalls_FallsBackToDefaults" methodname="EmptyEnabledHalls_FallsBackToDefaults" classname="HallSelectorTests" runstate="Runnable" seed="278547403" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000103" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="ExternallyRecordedHistory_IsRespected" fullname="HallSelectorTests.ExternallyRecordedHistory_IsRespected" methodname="ExternallyRecordedHistory_IsRespected" classname="HallSelectorTests" runstate="Runnable" seed="972407137" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000120" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1008" name="OnlyOneEnabledHall_AlwaysSelectsIt_EvenIfRepeatRuleBlocks" fullname="HallSelectorTests.OnlyOneEnabledHall_AlwaysSelectsIt_EvenIfRepeatRuleBlocks" methodname="OnlyOneEnabledHall_AlwaysSelectsIt_EvenIfRepeatRuleBlocks" classname="HallSelectorTests" runstate="Runnable" seed="1178529460" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000794" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[[HallSelector] HallSelector: все доступные залы заблокированы правилом повторов (maxSameHallInRow=2). Выбран единственный допустимый зал: Press.
+]]></output>
+        </test-case>
+        <test-case id="1002" name="Scene1_MightWeak_SelectsPress" fullname="HallSelectorTests.Scene1_MightWeak_SelectsPress" methodname="Scene1_MightWeak_SelectsPress" classname="HallSelectorTests" runstate="Runnable" seed="1005962372" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000138" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="Scene2_ResolveWeak_SelectsTribunal" fullname="HallSelectorTests.Scene2_ResolveWeak_SelectsTribunal" methodname="Scene2_ResolveWeak_SelectsTribunal" classname="HallSelectorTests" runstate="Runnable" seed="276878014" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000108" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="Scene3_Tie_ReturnsOneOfBoth" fullname="HallSelectorTests.Scene3_Tie_ReturnsOneOfBoth" methodname="Scene3_Tie_ReturnsOneOfBoth" classname="HallSelectorTests" runstate="Runnable" seed="1503927353" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000481" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="Scene4_PressTwiceInRow_SelectsTribunal" fullname="HallSelectorTests.Scene4_PressTwiceInRow_SelectsTribunal" methodname="Scene4_PressTwiceInRow_SelectsTribunal" classname="HallSelectorTests" runstate="Runnable" seed="411876468" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000099" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1006" name="Scene5_HistoryTribunalPress_SelectsPress" fullname="HallSelectorTests.Scene5_HistoryTribunalPress_SelectsPress" methodname="Scene5_HistoryTribunalPress_SelectsPress" classname="HallSelectorTests" runstate="Runnable" seed="1721045449" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000089" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1007" name="Scene6_HistoryPressTribunalPress_SelectsPress" fullname="HallSelectorTests.Scene6_HistoryPressTribunalPress_SelectsPress" methodname="Scene6_HistoryPressTribunalPress_SelectsPress" classname="HallSelectorTests" runstate="Runnable" seed="1585262185" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000107" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="Select_WritesChoiceIntoHallHistoryAndCurrentHall" fullname="HallSelectorTests.Select_WritesChoiceIntoHallHistoryAndCurrentHall" methodname="Select_WritesChoiceIntoHallHistoryAndCurrentHall" classname="HallSelectorTests" runstate="Runnable" seed="1204459967" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.000096" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="Simulation50Cycles_OnlyPressAndTribunal_NeverMoreThanTwoSameInRow" fullname="HallSelectorTests.Simulation50Cycles_OnlyPressAndTribunal_NeverMoreThanTwoSameInRow" methodname="Simulation50Cycles_OnlyPressAndTribunal_NeverMoreThanTwoSameInRow" classname="HallSelectorTests" runstate="Runnable" seed="1428261150" result="Passed" start-time="2026-11-22 21:28:13Z" end-time="2026-11-22 21:28:13Z" duration="0.001123" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/Shmilmeruem/AppData/LocalLow/DefaultCompany/My project\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

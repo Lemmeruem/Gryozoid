@@ -1,0 +1,25 @@
+CARD-011: Структура NpcState (NpcId, статус), таблица NPC в GameConfig и недоступность NPC
+Цель: Состояние всех пяти NPC хранится в RunState.npc[NpcId] с настраиваемыми через GameConfig циклами появления и порогами готовности, а недоступные по циклу или осуждённые NPC скрываются в R1 и не тратят очки свободного времени.
+Спека: SPEC_03_NPC_State_and_Tribunal_1.md §1, §2, §3 (поля id, appearFromCycle, status, dialogueStage), §4 (только таблица requiredStage в GameConfig), §6, §7 (крайний случай Condemned и appearFromCycle, сохранение текущего сброса), §8 (п. 1, 8), §9 (только указанные пункты; остальное не трогать).
+Зависит от: CARD-003 (RunState.npc), CARD-010.
+Сделать:
+ * В RunState.cs ввести перечисления NpcId (Artem, Ruslan, Ilya, Savely, Max) и NpcStatus (InBlock, Condemned) согласно SPEC_03.md §3 [✔].
+ * Расширить [System.Serializable] класс NpcState полями из таблицы SPEC_03.md §3 [✔]: id (NpcId), appearFromCycle (int), status (NpcStatus, по умолчанию InBlock), dialogueStage (int).
+* Перевести словарь RunState.npc с Dictionary<string, NpcState> на Dictionary<NpcId, NpcState> согласно SPEC_03.md §3 [✔].
+ * В GameConfig.cs добавить настраиваемую таблицу параметров для всех пяти NpcId: appearFromCycle со значениями по умолчанию из SPEC_03.md §3 [✔] (Artem = 1, Ruslan = 1, Ilya = 2, Savely = 2, Max = 3) и requiredStage со значением по умолчанию 2 из SPEC_03.md §4 [ориентир]. Обеспечить автозаполнение дефолтами в OnEnable() / OnValidate() (по аналогии с EnsureEnabledHalls()), если старый ассет загрузился без новой таблицы, не редактируя YAML-файл Assets/GameConfig.asset вручную.
+ * В CycleManager.cs инициализировать/синхронизировать записи State.npc[NpcId] на основе GameConfig и перевести методы работы с NPC (GetNpcDialogueStage, SetNpcDialogueStage и новый метод чтения/проверки доступности NPC и установки статуса) на ключ NpcId, сохранив инвариант SPEC_01 §7 п. 2 (внешние скрипты не пишут в RunState напрямую).
+ * В NpcDialogue.cs сопоставить существующие значения characterId из сцены/кода с NpcId (без поломки привязок в сохранённой сцене saved_progress / SampleScene), перевести чтение/запись dialogueStage на RunState.npc[id] через методы CycleManager и реализовать правило доступности из SPEC_03.md §6 и §7: если cycleIndex < appearFromCycle ИЛИ status == NpcStatus.Condemned (при Condemned значение appearFromCycle игнорируется), NPC скрывается (рендереры и коллайдеры выключены), диалог не открывается и очко свободного времени не тратится.
+Не делать (границы):
+ * Не реализовывать вычисляемое поле readyToEscape и dev-оверлей списка NPC — это отдельная карточка CARD-012 (SPEC_03.md §4, §8 п. 2).
+ * Не добавлять поле warnedAboutBlast и ничего из систем побега, новостей, психотипа (SPEC_03.md §4, §9).
+ * Не трогать TribunalTrialController.cs, DeadLocker.cs, тексты диалогов, проверки статов и вызовы stats.Grow в NpcDialogue.cs (SPEC_03.md §6, §9).
+ * Не менять текущее поведение сброса при смерти CompleteCycleFail сверх уже существующего сброса dialogueStage = 0 (SPEC_03.md §7).
+ * Не редактировать вручную YAML-файл Assets/GameConfig.asset, не создавать .asmdef и не трогать двери залов (HallDoorsController, HallEntryTrigger, Door).
+Критерии готовности (проверяемые):
+ * [ ] RunState.npc имеет тип Dictionary<NpcId, NpcState>; определены NpcId (5 значений) и NpcStatus (InBlock, Condemned); NpcState содержит id, appearFromCycle, status, dialogueStage (SPEC_03.md §3).
+ * [ ] Все 5 NPC в NpcDialogue.cs корректно сопоставлены со своим NpcId, читают и обновляют dialogueStage через методы CycleManager, а тексты диалогов и вызовы Grow не изменены (SPEC_03.md §6, §8 п. 1).
+ * [ ] Недоступный NPC (cycleIndex < appearFromCycle или status == Condemned, включая случай осуждения до цикла появления) скрыт в R1, диалог не открывается, очко свободного времени не тратится (SPEC_03.md §6, §7).
+ * [ ] Числа appearFromCycle (1, 1, 2, 2, 3) и requiredStage (2) берутся из GameConfig, не из констант в коде.
+ * [ ] Обе сборки (Assembly-CSharp.csproj и Assembly-CSharp-Editor.csproj, включая 15 существующих EditMode-тестов) компилируются без ошибок и новых предупреждений (dotnet build).
+Сценарий ручной проверки (выполняет человек в Unity Editor; агенту — проверить компиляцию через dotnet build и маппинг всех пяти characterId из NpcDialogue.cs / PrologueSceneBuilder.cs на NpcId, не запускать Play Mode): Открыть Assets/GameConfig.asset в инспекторе, убедиться, что появилась таблица NPC со значениями appearFromCycle (Артём 1, Руслан 1, Илья 2, Савелий 2, Макс 3) и requiredStage (2), нажать Ctrl+S → прогнать 15 EditMode-тестов в Test Runner (все зелёные) → запустить Play Mode → убедиться, что на цикле 1 в R1 видны только Артём и Руслан, а диалоги с ними продвигают dialogueStage и тратят очки как раньше → перейти на цикл 2 через испытание и капсулу R0 и убедиться, что появились Илья и Савелий (Макс скрыт), а на цикле 3 появился Макс.
+Если в спеке чего-то не хватает: остановись и верни вопрос в отчёте, не придумывай решение сам.

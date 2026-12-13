@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 46017248934d1d34aa192667789b9042
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - playerTransform: {instanceID: 0}
+  - gameConfig: {fileID: 11400000, guid: ad5ecf7a9512e404ca83831cd3d5b735, type: 2}
+  - r1Light: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
